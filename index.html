@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض صور عشوائية</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f3f4f6;
+      margin: 0;
+    }
+    h1 {
+      color: #333;
+    }
+    img {
+      width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      margin-top: 20px;
+      transition: transform 0.3s;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>عرض صور عشوائية</h1>
+  <img id="randomImage" src="https://picsum.photos/350" alt="Random Image">
+  <button id="newImageBtn">عرض صورة جديدة</button>
+
+  <script>
+    const image = document.getElementById("randomImage");
+    const btn = document.getElementById("newImageBtn");
+
+    btn.addEventListener("click", () => {
+      // نضيف رقم عشوائي لتحديث الصورة في كل مرة
+      const randomNum = Math.floor(Math.random() * 1000);
+      image.src = `https://picsum.photos/350?random=${randomNum}`;
+    });
+  </script>
+</body>
+</html>
